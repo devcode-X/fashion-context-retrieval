@@ -242,7 +242,7 @@ def build_pdf(output_path):
         "Key design: Logic is fully separated from data. config.py holds all paths "
         "and constants. model.py is agnostic to indexing or retrieval. The indexer "
         "and retriever are independent pipelines sharing only the model and config.\n\n"
-        "GitHub: [Insert your GitHub repository URL here]"
+        "GitHub: https://github.com/devcode-X/fashion-context-retrieval"
     )
 
     # ─── 5.4 Future Work ────────────────────────────────────────────────
