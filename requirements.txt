@@ -1,0 +1,13 @@
+torch
+torchvision
+transformers<5
+accelerate
+faiss-cpu
+mediapipe
+spacy
+streamlit
+Pillow
+numpy
+tqdm
+matplotlib
+fpdf2
