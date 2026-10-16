@@ -1,91 +1,63 @@
-# Multimodal Fashion & Context Retrieval
+# 🛍️ Fashion Context Retrieval — Multimodal Semantic Image Search with CLIP + FAISS
 
-**Glance ML Internship Assignment**
+> Describe what someone is wearing AND where they are → retrieve visually matching fashion images using compositional attribute-grounded understanding, not just keyword tags.
 
-Compositional Attribute-Grounded Retrieval (CAGR) — FashionCLIP + Pose-Based Region Scoring + FAISS
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![FashionCLIP](https://img.shields.io/badge/FashionCLIP-Embeddings-E91E63?style=flat-square)
+![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-00A67E?style=flat-square)
+![OpenCV](https://img.shields.io/badge/OpenCV-Pose_Scoring-5C3EE8?style=flat-square)
 
 ---
 
-## Overview
+## 🎯 Overview
 
-This project builds an intelligent fashion image search engine that understands:
-- **What** someone is wearing (garment type, colour)
-- **Where** they are (office, park, street)
-- **Compositional queries** like "red tie and white shirt" (binds colour to garment correctly)
+Built as the **Glance ML Internship Assignment**, this project implements **Compositional Attribute-Grounded Retrieval (CAGR)** — a multimodal fashion search system that correctly binds color to garment type ("red *tie* and white *shirt*", not just "red" + "white") and understands environmental context ("formal office", "street", "park").
 
-## Architecture
+---
+
+## ✨ Features
+
+- 🎨 **Compositional Queries** — correctly binds attributes to objects (color → garment type)
+- 🌍 **Context-Aware** — understands setting/scene alongside outfit
+- 👤 **Pose-Based Region Scoring** — weights garment regions by body pose for precision
+- ⚡ **FAISS ANN Search** — fast approximate nearest-neighbour over large image databases
+- 🔗 **FashionCLIP Embeddings** — domain-specific visual-language model for fashion
+
+---
+
+## 🏗️ Architecture
 
 ```
 Query: "A red tie and a white shirt in a formal setting"
-  │
-  ├─ Global embedding (FashionCLIP) ─→ FAISS shortlist (top 30)
-  │
-  ├─ spaCy parse → [(red, tie, upper), (white, shirt, upper)]
-  │
-  └─ Region re-scoring:
-       ├─ "red tie"    ↔ upper-body crop embedding
-       └─ "white shirt" ↔ upper-body crop embedding
-       │
-       final_score = 0.5 × global_sim + 0.5 × avg_region_sim
+  ↓
+  ├─ Global embedding (FashionCLIP) → FAISS similarity search
+  ├─ Attribute binding (red→tie, white→shirt) → region-level scoring
+  └─ Context embedding (formal office) → scene re-ranking
+  ↓
+Top-K ranked fashion images
 ```
 
-## Setup
+---
 
-### 1. Create & activate virtual environment
-```bash
-cd fashion_retrieval
-python -m venv venv
+## 🛠️ Tech Stack
 
-# Windows
-venv\Scripts\activate
-
-# Linux/Mac
-source venv/bin/activate
-```
-
-### 2. Install dependencies
-```bash
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
-```
-
-### 3. Build the index (Part A)
-```bash
-python indexer.py
-```
-This processes all images, computes embeddings, and saves the FAISS index.
-
-### 4. Test retrieval (Part B — CLI)
-```bash
-python retriever.py "A person in a bright yellow raincoat"
-```
-
-### 5. Run the Streamlit app
-```bash
-streamlit run app.py
-```
-
-### 6. Generate the PDF report
-```bash
-python generate_pdf.py
-```
-
-## Project Structure
-
-| File | Purpose |
+| Component | Technology |
 |---|---|
-| `config.py` | Central configuration — paths, vocabularies, device |
-| `model.py` | FashionCLIP model loading & embedding functions |
-| `pose_cropper.py` | MediaPipe pose-based upper/lower body cropping |
-| `indexer.py` | **Part A**: Image indexing pipeline |
-| `retriever.py` | **Part B**: Query parsing & compositional retrieval |
-| `app.py` | Streamlit interactive demo |
-| `generate_pdf.py` | Assignment PDF report generator |
+| Vision-Language Model | FashionCLIP |
+| Vector Search | FAISS |
+| Pose Estimation | OpenCV / MediaPipe |
+| Language | Python 3.10+ |
+| Notebook | Jupyter |
 
-## Evaluation Queries
+---
 
-1. "A person in a bright yellow raincoat."
-2. "Professional business attire inside a modern office."
-3. "Someone wearing a blue shirt sitting on a park bench."
-4. "Casual weekend outfit for a city walk."
-5. "A red tie and a white shirt in a formal setting."
+## 🚀 Quick Start
+
+```bash
+git clone https://github.com/devcode-X/fashion-context-retrieval
+cd fashion-context-retrieval
+pip install -r requirements.txt
+
+# Run the notebook
+jupyter notebook fashion_retrieval.ipynb
+```
